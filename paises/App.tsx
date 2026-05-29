@@ -141,11 +141,9 @@ const styles = StyleSheet.create({
     marginBottom: 3
   },
   titleInfo: {
-    textAlign: 'center',
     color: 'red',
     fontSize: 25,
     fontWeight: 'bold',
-    marginBottom: 3
   },
   subtitle: {
     color: 'black',
