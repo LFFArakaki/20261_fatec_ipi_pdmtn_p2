@@ -54,7 +54,40 @@ export default function App() {
   return (
     <View style={styles.container}>
       <View style={styles.div}>
+
         <Text style={styles.title}>BUSCA DE PAÍSES</Text>
+
+        <View style={styles.info}>
+          <div>
+            <Text style={styles.title}>Informações sobre: </Text>
+            <Text style={styles.titleInfo}>{nomeComum}</Text>
+          </div>
+          <div>
+            <Text style={styles.title}>Tipo de busca: </Text>
+            <Text style={styles.titleInfo}>{tipoBusca}</Text>
+          </div>
+          {tipoBusca === 'País' && (
+            <View>
+              <Text style={styles.subtitle}>Nome comum:</Text>
+              <Text style={styles.text}>{nomeComum}</Text>
+              <Text style={styles.subtitle}>Nome oficial:</Text>
+              <Text style={styles.text}>{nomeOficial}</Text>
+              <Text style={styles.subtitle}>Nome em russo:</Text>
+              <Text style={styles.text}>{nomeRusso}</Text>
+              <Text style={styles.subtitle}>Mapa:</Text>
+              <Text style={styles.text}><a href={mapa}>{mapa}</a></Text>
+            </View>
+          )}
+          {tipoBusca === 'Capital' && (
+            <View>
+              <Text style={styles.subtitle}>Nome oficial:</Text>
+              <Text style={styles.text}>{nomeOficial}</Text>
+              <Text style={styles.subtitle}>Bandeira:</Text>
+              <Image source={{uri: bandeira}} style={{width: 300, height: 150}} />
+            </View>
+          )}
+        </View>
+
         <Text style={styles.subtitle}>Pesquise um país pelo seu nome ou nome de sua capital para obter informações sobre ele</Text>
         <TextInput
           style={styles.input}
@@ -63,6 +96,7 @@ export default function App() {
           value={busca}
           onChangeText={setBusca}
         />
+
         <div style={styles.buttonDiv}>
           <Pressable style={styles.button} onPress={BuscaPais}>
             <Text style={styles.textButton}>BUSCAR POR NOME</Text>
@@ -71,34 +105,7 @@ export default function App() {
             <Text style={styles.textButton}>BUSCAR POR CAPITAL</Text>
           </Pressable>
         </div>
-          <View style={styles.resultDiv}>
-            <Text style={styles.title}>Informações sobre: {nomeComum}</Text>
-            <Text style={styles.title}>Tipo de busca: {tipoBusca}</Text>
-            {tipoBusca === 'País' && (
-                <View>
-                  <Text style={styles.subtitle}>Nome comum:</Text>
-                  <Text style={styles.text}>{nomeComum}</Text>
-                  <Text style={styles.subtitle}>Nome oficial:</Text>
-                  <Text style={styles.text}>{nomeOficial}</Text>
-                  <Text style={styles.subtitle}>Nome em russo:</Text>
-                  <Text style={styles.text}>{nomeRusso}</Text>
-                  <Text style={styles.subtitle}>Mapa:</Text>
-                  <Text style={styles.text}><a href={mapa}>{mapa}</a></Text>
-                </View>
-              )}
-              {tipoBusca === 'Capital' && (
-                <View>
-                  <Text style={styles.subtitle}>Nome oficial:</Text>
-                  <Text style={styles.text}>{nomeOficial}</Text>
-                  <Text style={styles.subtitle}>Bandeira:</Text>
-                  {bandeira ? (
-                    <Image source={{uri: bandeira}} style={{width: 200, height: 100}} />
-                  ) : (
-                    <Text style={styles.text}>A bandeira não está disponível</Text>
-                  )}
-                </View>
-              )}
-          </View>
+
       </View>
     </View>
   );
@@ -115,7 +122,6 @@ const styles = StyleSheet.create({
     width: '100%',
     padding: 20,
     backgroundColor: '#77ddff',
-    borderRadius: 15,
     alignItems: 'center',
     justifyContent: 'center'
   },
@@ -123,19 +129,27 @@ const styles = StyleSheet.create({
     display: 'flex',
     flexDirection: 'row',
     width: '50%',
-    backgroundColor: '#77ddff',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 15
   },
   title: {
+    textAlign: 'center',
     color: 'black',
+    fontSize: 25,
+    fontWeight: 'bold',
+    marginBottom: 3
+  },
+  titleInfo: {
+    textAlign: 'center',
+    color: 'red',
     fontSize: 25,
     fontWeight: 'bold',
     marginBottom: 3
   },
   subtitle: {
     color: 'black',
+    textAlign: 'center',
     fontSize: 15,
     fontWeight: 'bold',
     marginTop: 20
@@ -159,33 +173,22 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderWidth: 3,
     marginTop: 10,
-    width: '25%'
-  },
-  hoveredButton: {
-    backgroundColor: '#f3b859da',
-    padding: 12,
-    borderRadius: 10,
-    alignItems: 'center',
-    borderWidth: 3,
-    marginTop: 10,
-    width: '25%'
+    width: '50%'
   },
   textButton: {
     fontWeight: 'bold',
     fontSize: 18
   },
-  resultDiv: {
+  info: {
     flex: 1,
-    width: '30%',
-    borderWidth: 1,
-    borderRadius: 10,
+    width: '50%',
     marginTop: 50,
-    marginBottom: 200,
-    backgroundColor: '#d4d4d4a3',
+    marginBottom: 50,
     alignItems: 'center',
     justifyContent: 'center'
   },
   text: {
+    textAlign: 'center',
     fontSize: 16,
     marginBottom: 5
   }
